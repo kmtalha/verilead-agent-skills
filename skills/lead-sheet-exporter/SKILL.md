@@ -23,13 +23,13 @@ Read [lead-schema.md](./references/lead-schema.md) and [sample-leads.json](./exa
 
 ## Execution Steps
 
-1. Inspect CLI options first:
+1. Inspect CLI options for [export_lead_sheet.py](./scripts/export_lead_sheet.py) first:
    ```bash
-   python .agents/skills/lead-sheet-exporter/scripts/export_lead_sheet.py --help
+   python <skill-dir>/scripts/export_lead_sheet.py --help
    ```
 2. Run validation & export (4-tab `.xlsx`, `.md` report, and optional CRM-ready `.csv` files):
    ```bash
-   python .agents/skills/lead-sheet-exporter/scripts/export_lead_sheet.py \
+   python <skill-dir>/scripts/export_lead_sheet.py \
      --input leads_workspace/<run-id>/05_verified_leads.json \
      --output leads_workspace/<run-id>/verified_leads.xlsx \
      --markdown-report leads_workspace/<run-id>/lead_intelligence_report.md \

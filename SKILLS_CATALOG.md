@@ -56,19 +56,19 @@ flowchart TD
 
 1. **Live Website Technical, SEO, CMS & Chat-Widget Scanner (Stdlib-Only)**
    ```bash
-   python .agents/skills/website-gap-auditor/scripts/scan_prospect_sites.py --url https://example-prospect.com
-   python .agents/skills/website-gap-auditor/scripts/scan_prospect_sites.py --input <candidates.json> --output <scanned.json>
+   python skills/website-gap-auditor/scripts/scan_prospect_sites.py --url https://example-prospect.com
+   python skills/website-gap-auditor/scripts/scan_prospect_sites.py --input <candidates.json> --output <scanned.json>
    ```
 
 2. **Zero-Fabrication QA Auditor & Cross-Run Deduplication**
    ```bash
-   python .agents/skills/lead-fact-checker/scripts/audit_leads_json.py --input <audited.json> --report <qa_report.json> --clean-output <clean.json> --history leads_workspace/seen_leads.json --update-history
+   python skills/lead-fact-checker/scripts/audit_leads_json.py --input <audited.json> --report <qa_report.json> --clean-output <clean.json> --history leads_workspace/seen_leads.json --update-history
    ```
    *(Add `--check-urls` for live HTTP reachability testing and `--strict` to fail on any rejected row.)*
 
 3. **4-Tab CRM Excel, UTF-8 CSV & Markdown Report Exporter**
    ```bash
-   python .agents/skills/lead-sheet-exporter/scripts/export_lead_sheet.py --input <verified.json> --output <verified_leads.xlsx> --markdown-report <report.md> --csv-dir <csv_dir>
+   python skills/lead-sheet-exporter/scripts/export_lead_sheet.py --input <verified.json> --output <verified_leads.xlsx> --markdown-report <report.md> --csv-dir <csv_dir>
    ```
 
 ---

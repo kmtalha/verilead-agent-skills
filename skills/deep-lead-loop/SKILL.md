@@ -29,24 +29,24 @@ Launch each assigned Domain Specialist **in parallel** using `invoke_subagent` w
 - **Subagent Type Rule (Important):**
   - Use `TypeName: "self"` when subagents write their own `02_candidates_<domain>.json` shard file directly to `leads_workspace/<run-id>/`.
   - Use `TypeName: "research"` (read-only sandbox) **only** when subagents return structured JSON in their message reply for the coordinator to merge and write to disk.
-- Instruct each subagent to read its assigned Domain Specialist `SKILL.md` (e.g., `.agents/skills/local-smb-leads/SKILL.md`).
+- Instruct each subagent to read its assigned Domain Specialist `SKILL.md` (e.g., `local-smb-leads/SKILL.md`).
 - Require every candidate to come from a **live web search, Google Maps listing, or live page inspection** during this session.
 - **Over-quota rule:** Never pad a shard with guesses if fewer real leads are found; return only verified candidates.
 
 ## Step 3: Live Gap Audit & Budget Capacity Scoring
 
 Merge all `02_candidates_*.json` shards, deduplicate by normalized business name and domain, and run two analysis passes:
-1. **Follow `website-gap-auditor`:** Run `python .agents/skills/website-gap-auditor/scripts/scan_prospect_sites.py --input <path>/02_merged_candidates.json --output <path>/03a_scanned_candidates.json` (when network access is available) and inspect live listings/pages to confirm active operations, record concrete observed gaps, and assign the exact **1–2 matched services** from `01_icp_plan.json`. Drop any dead/closed businesses.
+1. **Follow `website-gap-auditor`:** Run its bundled `scripts/scan_prospect_sites.py` (`--input <path>/02_merged_candidates.json --output <path>/03a_scanned_candidates.json`) when network access is available, and inspect live listings/pages to confirm active operations, record concrete observed gaps, and assign the exact **1–2 matched services** from `01_icp_plan.json`. Drop any dead/closed businesses.
 2. **Follow `budget-capacity-scorer`:** Use detected tech/ad-pixel signals (e.g., Meta Pixel, GTM, Shopify) plus footprint/review signals to score spending capacity in local currency (`Est. ...` + observable rationale) and assign `High`, `Medium`, or `Low` priority fit.
 
 Save the enriched dataset to `03_audited_leads.json`.
 
 ## Step 4: Independent Zero-Fabrication QA (`lead-fact-checker`)
 
-Spawn an independent **Reviewer #2 QA subagent** (`TypeName: "self"`, `Role: "Lead QA Fact-Checker"`) following `.agents/skills/lead-fact-checker/SKILL.md`:
-1. Run:
+Spawn an independent **Reviewer #2 QA subagent** (`TypeName: "self"`, `Role: "Lead QA Fact-Checker"`) following `lead-fact-checker/SKILL.md`:
+1. Run `lead-fact-checker`'s `scripts/audit_leads_json.py`:
    ```bash
-   python .agents/skills/lead-fact-checker/scripts/audit_leads_json.py \
+   python <skills-dir>/lead-fact-checker/scripts/audit_leads_json.py \
      --input <path>/03_audited_leads.json \
      --report <path>/04_qa_report.json \
      --clean-output <path>/04_clean_leads.json \
@@ -59,9 +59,9 @@ Spawn an independent **Reviewer #2 QA subagent** (`TypeName: "self"`, `Role: "Le
 ## Step 5: Outreach Kit & Multi-Format Export
 
 1. **Follow `outreach-pitch-writer`:** Generate evidence-backed personalized outreach (`pitch_hook`, cold email subject/body, WhatsApp/DM opener, LinkedIn note, and 2 follow-up angles) for every QA-approved lead, writing `05_verified_leads.json`.
-2. **Follow `lead-sheet-exporter`:** Run:
+2. **Follow `lead-sheet-exporter`:** Run its bundled `scripts/export_lead_sheet.py`:
    ```bash
-   python .agents/skills/lead-sheet-exporter/scripts/export_lead_sheet.py \
+   python <skills-dir>/lead-sheet-exporter/scripts/export_lead_sheet.py \
      --input leads_workspace/<run-id>/05_verified_leads.json \
      --output leads_workspace/<run-id>/verified_leads.xlsx \
      --markdown-report leads_workspace/<run-id>/lead_intelligence_report.md \

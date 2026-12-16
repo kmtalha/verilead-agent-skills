@@ -18,10 +18,10 @@ Read [audit-checklist.md](./references/audit-checklist.md) for the full inspecti
 
 For each candidate in `02_candidates_*.json` (or a user-supplied URL list):
 
-1. **Automated Technical Scan (First Pass):** When network access is available, run the deterministic HTML/SSL/SEO/CMS/chat-widget scanner:
+1. **Automated Technical Scan (First Pass):** When network access is available, run this skill's deterministic HTML/SSL/SEO/CMS/chat-widget scanner ([scan_prospect_sites.py](./scripts/scan_prospect_sites.py)):
    ```bash
-   python .agents/skills/website-gap-auditor/scripts/scan_prospect_sites.py --help
-   python .agents/skills/website-gap-auditor/scripts/scan_prospect_sites.py \
+   python <skill-dir>/scripts/scan_prospect_sites.py --help
+   python <skill-dir>/scripts/scan_prospect_sites.py \
      --input leads_workspace/<run-id>/02_merged_candidates.json \
      --output leads_workspace/<run-id>/03a_scanned_candidates.json
    ```

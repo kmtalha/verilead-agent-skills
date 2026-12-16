@@ -14,11 +14,11 @@ Act as a skeptical, independent quality auditor. No lead dataset may be exported
 
 ## Step 1: Run Automated Validation Script
 
-Run the deterministic integrity checker first:
+Run this skill's deterministic integrity checker ([audit_leads_json.py](./scripts/audit_leads_json.py)) first:
 
 ```bash
-python .agents/skills/lead-fact-checker/scripts/audit_leads_json.py --help
-python .agents/skills/lead-fact-checker/scripts/audit_leads_json.py \
+python <skill-dir>/scripts/audit_leads_json.py --help
+python <skill-dir>/scripts/audit_leads_json.py \
   --input <path-to-audited-leads.json> \
   --report <path-to-04_qa_report.json> \
   --clean-output <path-to-04_clean_leads.json> \
