@@ -1,0 +1,46 @@
+{
+  "target_market": "Dhaka, Bangladesh (BDT)",
+  "specialists_used": [
+    "local-smb-leads",
+    "ecommerce-d2c-leads"
+  ],
+  "qa_summary": {
+    "audit_date": "2026-12-16",
+    "verdict": "PASS",
+    "total_checked": 1,
+    "verified_passed": 1,
+    "rejected_filtered": 0
+  },
+  "services": [
+    {
+      "name": "AI Chatbot",
+      "typical_budget": "Est. 15,000-40,000 BDT",
+      "top_pain_points": "Manual Facebook/WhatsApp replies and slow lead response"
+    }
+  ],
+  "leads": [
+    {
+      "business_name": "<Exact verified business name>",
+      "industry_channel": "Local SMB - Dental Clinic",
+      "location": "<Verified area, street address, city, country>",
+      "contact_person": "Not publicly listed",
+      "public_contact": "<Verified website, public phone, or official social page>",
+      "matched_service": "AI Chatbot",
+      "observed_need": "<Exact concrete issue observed on live website or listing>",
+      "est_budget": "Est. 20,000-35,000 BDT (mid-size clinic with active social ads)",
+      "priority": "High",
+      "pitch_hook": "<1-sentence personalized hook referencing the observed gap>",
+      "source_url": "https://<verified-live-url>",
+      "qa_status": "Verified",
+      "source_checked_date": "2026-12-16",
+      "outreach": {
+        "email_subject": "<Short evidence-based subject line>",
+        "email_body": "<Concise <=90 word email referencing the live observation>",
+        "whatsapp_dm": "<Friendly 2-3 sentence WhatsApp/Messenger opener>",
+        "linkedin_note": "Not applicable for this channel",
+        "followup_day3": "<Short Day 3 value bump>",
+        "followup_day7": "<Polite Day 7 close-the-loop check-in>"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Private lead generation runs & CRM exports (never commit real prospect lists)
+leads_workspace/
+*.xlsx
+*.csv
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
